@@ -1,0 +1,909 @@
+		     SQL QUERIES
+
+
+
+CREATE DATABASE (name);
+CREATE TABLE (name) (attributes names);
+CREATE TABLE IF NOT EXISTS users (name) (attributes names);
+SELECT * FROM (name) ;
+SELECT field name1,field name2,.. FROM (name);
+SELECT FROM (name) ORDER BY (field name) ASC / DESC;
+ALTER TABLE (name)...
+RENAME COLUMN (name) TO (new name);
+INSERT INTO (name)(attributes name)...
+VALUES (attributes values);
+UPDATE (name)...
+SET (field name) = (required value) WHERE (field name X) = (condition);
+SET (field name) = (required value) WHERE (field name X) LIKE (%conditions);
+TRUNCATE TABLE (name);
+TRUNCATE TABLE (name) RESTART IDENTITY;
+DROP DATABASE (name);
+DROP TABLE (name);
+DROP COLUMN (name);
+DELETE FROM (name)...
+WHERE (name) = (condition);
+DROP TABLE IF EXISTS (name);
+COPY...
+(name)(attributes)
+FROM (file_path)
+DELIMITER (any_delimiter)
+CSV HEADER;
+SELECT field name1,field name2,condition AS conditional field name FROM (name);
+(condition1) AND (condition2);
+(condition1) OR (condition2);
+WHERE NOT (column) = (condition);
+WHERE (valuee1) BETWEEN (value2);
+WHERE (field name) IN (condition1, condition2, ...);
+IS NULL
+LIMIT
+DISTINCT
+
+
+
+%a - ending with a
+a% starting with a
+%a% containing a
+a_ exactly one a
+:: used for typecasting  (value::datatype) (e.g. 25::NUMERICAL)
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+		   DATA TYPES IN SQL
+
+
+NUMERIC DATA TYPES
+
+INT                          - Stores whole number
+SERIAL                       - Stores data in incremental order
+BIGINT                       - Stores larger whole number
+NUMERICAL(p,s)               - Stores decimal, stores exact decimal number (e.g. 0.1 + 0.3  =0.4 only) it has 0 rounding error
+REAL                         - Stores approximate decimal number with less precision (e.g. height - 5.7)
+DOUBLE PRECISION             - Stores more precise decimal numbers (e.g. distance = 12345.6789)
+
+
+
+CHARACTER DATA TYPES
+
+CHAR(n)      - Stores character but eats entire memory   - fixed length string
+VARCHAR(n)   - Stores character but eats only necessary memory - Variable length string
+TEXT         - Unlimited length string  (e.g. comments)
+
+
+
+DATE AND TIME DATATYPES
+
+DATE            - Stores Date
+TIME            - Stores Time
+TIMESTAMP       - Stores Date and Time
+TIMESTAMPTZ     - Stores Date and Time with time zones
+INTERVAL        - Stores Duration of time
+
+
+
+BOOLEAN DATA TYPES
+
+BOOLEAN - Stores True or False
+
+
+
+CONSTRAINST
+
+NOT NULL constraint      - Ensures that a column cannot have null values
+UNIQUE constraint        - Ensures all values inside the column are unique
+PRIMARY KEY constraint   - Uniquely identifies each row in a column
+FOREIGN KEY constraint   - Links one table to another table's primary key
+CHECK constraint         - Ensure values follows a certain condition
+DEFAULT constraint       - Gives default value if no value is provided
+EXTENSION constraint     - Used to add extra features or modules to a database
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+		    OPERATORS IN SQL
+
+ARITHMETIC OPERATORS
+
++ - Used for addition - SELECT 10+5; = 15
+- - Used for subtraction - SELECT 10-5; = 10
+* - Used for multiplication - SELECT 10*5; = 50
+/ - Used for division - SELECT 10/5; = 2
+% - Used for remainder - SELECT 11%5; = 1
+
+COMPARISION OPERATORS
+
+=            - Equal to
+!= or <>     - Not equal to
+>            - Greater than
+<            - Lesser than
+>=           - Greater than equal to
+<=           - Less than equal to
+
+LOGICAL OPERATORS
+
+AND  - All conditions must be true
+OR   - Either of the conditions should be true
+NOT  - Negates the condition
+
+BITWISE OPERATORS
+
+
+
+SET OPERATORS
+
+UNION      - Combine results, removes duplicates
+UNION ALL  - Combines results, keeps duplicates
+INTERSECT  - Returns common results
+EXCEPT     - Returns result in first, not second
+
+STRING OPERATORS
+
+
+
+OTHER OPERATORS
+
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+		    	   FUNCTIONS IN SQL
+
+AGGREGATE FUNCTIONS
+
+COUNT()  - Returns the number of rows
+SUM()    - Returns the sum of a column
+AVG()    - Returns the average value
+MAX()    - Returns the maximum value
+MIN()    - Returns the minimum value
+
+STRING FUNCTIONS
+
+
+UPPER()       - Converts text to upper caps
+LOWER()       - Converts text to lower caps
+LENGTH()      - Gives length of a string
+CONCAT()      - Adds or concatenates two or more strings
+SUBSTRING()   - Extracts a sub portion of a string
+TRIM()        - Removes leading or trailing spaces
+REPLACE()     - Replaces occurrences of a substring
+LEFT()        - Gets the left most defined characters
+RIGHT()       - Gets the right most defined characters
+
+DATE AND TIME FUNCTIONS
+
+
+NOW()              - Returns the current date and time
+CURRENT_DATE()     - Returns the current date
+CUURENT_TIME()     - Returns the current time
+DATE_PART()        - Extracts a part of date
+AGE()              - Returns the age between two dates
+EXTRACT()          - Extracts a specific part of date
+TO_CHAR()          - Formats dates as strings (DD-MM-YYYY)
+DATE_TRUNC()       - Truncates the date to precision
+INTERVAL           - Adds or subtracts time intervals
+TO_DATE()          - Formats a string to a date
+
+MATHEMATICAL FUNCTIONS
+
+
+
+CONDITIONAL FUNCTIONS
+
+CASE         - Returns value based on condition
+COALESCE()   - Returns the first non null value
+
+WINDOW/ANALYTICAL FUNCTIONS
+
+These perform calculations across a set of table row related to the current row. They are useful for ranking, calculating running totals, percentages, and much more
+ROW_NUMBER()
+RANK()
+DENSE_RANK()
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+		    	 TYPES OF JOINS IN SQL
+
+INNER JOIN
+
+Retrieves records with matching values in both tables
+
+LEFT JOIN (LEFT OUTER JOIN)
+
+Retrieves all records from the left table and matching values from the right table. Non matching records in right table remains NULL.
+
+RIGHT JOIN (RIGHT OUTER JOIN)
+
+Retrieves all records from the right table and matching values from the left table. Non matching records in left table remains NULL.
+
+
+FULL JOIN (FULL OUTER JOIN)
+
+Retrieves all records from the both tables, with matching and non matching rows in either table.
+
+
+CROSS JOIN
+
+Combines all records from both table, resulting in a cartesian plane.
+
+SELF JOIN
+
+Joins a table to itself.
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+
+CREATE TABLE employee(
+	employee_id SERIAL PRIMARY KEY,
+	emp_name VARCHAR(100) NOT NULL,
+	emp_position VARCHAR(50),
+	department VARCHAR(50),
+	hire_date DATE,
+	salary NUMERIC(10,2)
+);
+
+SELECT * FROM employee;
+
+ALTER TABLE employee
+RENAME COLUMN salary TO emp_salary
+
+INSERT INTO employee(emp_name,emp_position,department,hire_date,emp_salary)
+			VALUES ('Aman Gupta','Data Analyst', 'Data Science', '2022-05-15', 65000.00),
+			 ('Raj Shankar','Software Engineer', 'IT', '2021-09-20', 75000.00),
+			 ('Anand Kumar','HR Manager', 'Human Resource', '2019-03-10', 82000.00),
+			 ('Bhumik Singh','Marketing Specialist', 'Marketing', '2020-11-25', 58000.00),
+			 ('Parth Sharma','Sales Executive', 'Sales', '2023-02-12', 62000.00);
+
+TRUNCATE TABLE employee;
+TRUNCATE TABLE employee RESTART IDENTITY;
+DROP TABLE employee;
+
+
+here serial will create a numerical serial (1,2,3,....) and primary key adds a constraint to the inputs so that no duplicate value is allowed
+we are using varchar to save space as unlike char if we give 10 values at max and our name is hi then varchar uses only 2 spaces whereas char uses all 10 spaces and NOT NULL makes sure that the values are not null in the table
+Numeric stores decimals whereas INT stores only whole numbers
+Truncate deletes entire contents of column but structure remains intact (if we remove 5 rows and then insert new rows they will start from 6 as structure is there) to avoid doing so we use restart identity which will restart everything from start
+Drop deletes entire table with their structure
+Alter table (table_name)
+Rename column (column_name) To (new_column_name)
+
+
+---------------
+---------------
+---------------
+
+
+CREATE DATABASE company2;
+CREATE TABLE employee2(
+	employee_id SERIAL PRIMARY KEY,
+	emp_name VARCHAR(100) NOT NULL,
+	emp_position VARCHAR(50),
+	department VARCHAR(50),
+	hire_date DATE,
+	salary NUMERIC(10,2)
+);
+
+SELECT * FROM employee2;
+
+INSERT INTO employee2(employee_id, emp_name,emp_position,department,hire_date,salary)
+			VALUES (101,'Aman Gupta','Data Analyst', 'Data Science', '2022-05-15', 65000.00),
+			 (102,'Raj Shankar','Software Engineer', 'IT', '2021-09-20', 75000.00),
+			 (103,'Anand Kumar','HR Manager', 'Human Resource', '2019-03-10', 82000.00),
+			 (104,'Bhumik Singh','Marketing Specialist', 'Marketing', '2020-11-25', 58000.00),
+			 (105,'Parth Sharma','Sales Executive', 'Sales', '2023-02-12', 62000.00);
+
+
+DELETE FROM employee2
+WHERE employee_id = 105;
+
+ALTER TABLE employee2
+DROP COLUMN salary;
+
+DROP TABLE IF EXISTS employee2;   --------------- Here the table is dropped only if it exists
+
+
+
+here instead of using serial we will use INT, to provide custom id's to our employees
+
+
+Table/Database/Column - DROP
+Rows - DELETE
+
+
+
+---------------
+---------------
+---------------
+
+
+-- DELETING TABLE
+DROP TABLE IF EXISTS users;
+
+-- CREATING TABLE
+CREATE TABLE users(
+	user_id INT PRIMARY KEY,
+	name VARCHAR(50) NOT NULL,
+	email VARCHAR(100) UNIQUE,
+	age INTe.g.ER CHECK(age >= 18),
+	re.g._date TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- INSERTING DATA INTO TABLE
+INSERT INTO users (user_id, name, email, age)
+VALUES (1, 'John Doe', 'johndoe@example.com', 25);
+
+-- INSERTING DATA INTO ROW 2
+INSERT INTO users (user_id, name, email, age)
+VALUES (2, 'Johny Doe', 'johnydoe@example.com', 25);
+
+--
+SELECT * FROM users;
+
+
+
+CURRENT_TIMESTAMP - take current time from your system
+
+
+---------------
+---------------
+---------------
+	
+
+-- DELETING TABLE
+DROP TABLE IF EXISTS users;
+
+-- CREATING TABLE
+CREATE TABLE IF NOT EXISTS users(
+	user_id SERIAL PRIMARY KEY,
+	username VARCHAR(50) NOT NULL,
+	email VARCHAR(100) UNIQUE,
+	age INTe.g.ER CHECK(age >= 18),
+	city VARCHAR(50) NOT NULL
+);
+
+-- DELETING TABLE
+DROP TABLE IF EXISTS users;
+
+-- CREATING TABLE
+CREATE TABLE IF NOT EXISTS users(
+	user_id SERIAL PRIMARY KEY,
+	username VARCHAR(50) NOT NULL,
+	email VARCHAR(100) UNIQUE,
+	age INTEGER CHECK(age >= 18),
+	city VARCHAR(50) NOT NULL
+);
+
+-- INSERTING DATA INTO TABLE
+INSERT INTO users (username, email, age, city)
+VALUES ('Rajesh', 'rajesh@gmail.com', 25, 'Mumbai'),
+	   ('Priya', 'priya@gmail.com', 30, 'Delhi'),
+	   ('Ankit', 'ankit@gmail.com', 28, 'Bangalore'),
+	   ('Sneha', 'sneha@gmail.com', 35, 'Pune'),
+	   ('Vikram', 'vikram@gmail.com', 22, 'Hyderabad');
+
+-- Accessing entire columns the table
+SELECT * FROM users;
+
+-- Accessing specific data from the table
+SELECT username,city FROM users;
+
+-- Updating data
+UPDATE users
+SET age = 26 WHERE username = 'Rajesh';
+
+SELECT * FROM users ORDER BY user_id ASC;
+
+
+UPDATE users
+SET city = 'Chennai'
+WHERE age >= 30;
+
+UPDATE users
+SET age = 31, city = 'Kolkata'
+WHERE username = 'Priya';
+
+UPDATE users
+SET email = 'priya@yahoo.com'
+WHERE username = 'Priya';
+
+
+UPDATE users
+SET email = 'sneha@yahoo.com'
+WHERE username = 'Sneha';
+
+UPDATE users
+SET age = age + 1
+WHERE email LIKE '%@gmail.com'
+
+-- TO RENAME THE USERNAME COLUMN TO full_name
+ALTER TABLE users
+RENAME COLUMN username TO full_name;
+
+-- TO CHANGE THE AGE COLUMN'S DATATYPE FROM INT TO SMALL INT
+
+ALTER TABLE users
+ALTER COLUMN age TYPE SMALLINT;
+
+-- TO ADD CONSTRAINT TO city COLUMN
+
+ALTER TABLE users
+ALTER COLUMN city SET NOT NULL;
+
+-- TO ADD CHECK COSNTRAINT TO age COLUMN
+
+ALTER TABLE users
+ADD CONSTRAINT age CHECK(age >= 18);
+
+-- TO REMOVE A CONSTRAINT
+
+ALTER TABLE users
+DROP CONSTRAINT age;
+
+-- TO REMOVE COSNTRAINT IN city column
+
+ALTER TABLE customers
+ALTER COLUMN city DROP NOT NULL;
+
+ALTER TABLE users
+RENAME TO customers;
+
+SELECT * FROM customers ORDER BY user_id ASC;
+
+
+
+---------------
+---------------
+---------------
+
+
+
+									ASSIGNMENT
+
+DROP TABLE IF EXISTS employees;
+CREATE TABLE employees(
+	employee_id SERIAL PRIMARY KEY,
+	first_name VARCHAR(50) NOT NULL,
+	last_name VARCHAR(50) NOT NULL,
+	department VARCHAR(50),
+	salary NUMERIC(10,2) CHECK (salary > 0),
+	joining_date DATE NOT NULL,
+	age INT CHECK(age > 18)
+);
+
+INSERT INTO employees(first_name, last_name, department, salary, joining_date, age)
+VALUES
+('Amit', 'Sharma', 'IT', 60000.00, '2025-05-01', 29),
+('Neha', 'Patel', 'HR', 55000.00, '2021-08-15', 32),
+('Ravi', 'Kumar', 'Finance', 70000.00, '2020-03-10',35),
+('Anjali', 'Verma', 'IT', 65000.00, '2019-11-22',28),
+('Suresh', 'Reddy', 'Operations', 50000.00, '2023-01-10',26);
+
+SELECT * FROM employees;
+
+-- RETREIVE ALL EMPLOYEES first_name AND THEIR department
+SELECT first_name, department FROM employees;
+
+-- UPDATE THE salary OF ALL EMPLOYEES IN THE 'IT' department BY INCREASING IT BY 10%
+UPDATE employees
+SET salary = salary + salary*10/100 WHERE department = 'IT';
+
+SELECT * FROM employees ORDER BY employee_id ASC;
+
+-- DELETE ALL EMPLOYEES WHO ARE OLDER THAN 32 YEARS
+DELETE FROM employees
+WHERE age > 32;
+
+-- ADD A NEW COLUMN email TO THE EMPLOYEE TABLE
+ALTER TABLE employees
+ADD COLUMN email VARCHAR(100);
+
+-- RENAME THE department COLUMN TO dept_name
+ALTER TABLE employees
+RENAME department TO dept_name;
+
+-- RETRIVE THE NAMES OF EMPLOYEES WHO JOINED AFTER JANUARY 1, 2021
+SELECT first_name,last_name FROM employees WHERE joining_date > '2021-01-01';
+
+-- CHANGE THE DATATYPE OF salary COLUMN TO INTEGER
+ALTER TABLE employees
+ALTER COLUMN salary TYPE INTEGER;
+
+-- LIST ALL EMPLOYEES IN THEIR age AND salary IN DESCENDING ORDER OF salary
+SELECT age,salary FROM employees ORDER BY salary DESC;
+
+-- INSERT A NEW EMPLOYEE WITH THE FOLLOWING DETAILS 'Raj', 'Singh', 'Marketing', 60000, '2023-09-15', 30
+INSERT INTO employees(first_name, last_name, dept_name, salary, joining_date, age)
+VALUES
+('Raj', 'Singh', 'Marketing', 60000.00, '2023-09-15', 30);
+
+SELECT * FROM employees ORDER BY employee_id ASC;
+
+-- UPDATE age OF EMPLOYEE +1 TO EVERY EMPLOYEE
+UPDATE employees
+SET age = age + 1;
+
+
+---------------
+---------------
+---------------
+
+
+DROP TABLE IF EXISTS employee2;
+
+CREATE TABLE employee2(
+	employee_id SERIAL PRIMARY KEY,
+	first_name VARCHAR(50) NOT NULL,
+	last_name VARCHAR(50) NOT NULL,
+	email VARCHAR(100) NOT NULL,
+	department VARCHAR(50) NOT NULL,
+	salary NUMERIC(10,2) NOT NULL,
+	joining_date DATE,
+	age	INTEGER	CHECK(age>18)
+)
+
+SELECT * FROM employee2;
+
+COPY
+employee2(employee_id, first_name, last_name, email, department, salary, joining_date, age)
+FROM 'C:\\Users\\Acer\\Desktop\\employee_data.csv'
+DELIMITER ','
+CSV HEADER;
+
+SELECT * FROM employee2;
+
+-- RETRIVE first_name, salary, and calculate 10% bonus on the salary
+SELECT first_name,salary,(salary*0.10) AS bonus FROM employee2
+
+-- CALCULATE THE ANNUAL SALARY AND salary INCREMENT BY 5%- SHOW THE MONTHLY NEW SALARY AS WELL
+SELECT first_name, last_name, salary,
+	(salary*12) AS annual_salary,
+	(salary*0.05) AS increment_salary,
+	(salary + salary*0.05) AS new_salary,
+	(salary * 1.05) AS new_salary2
+FROM employee2;
+
+
+SELECT * FROM employee2;
+
+SELECT * FROM employee2 WHERE age = 32;
+SELECT first_name, last_name FROM employee2 WHERE age != 32;
+SELECT * FROM employee2 WHERE salary >= 50000;
+SELECT * FROM employee2 WHERE salary <= 50000;
+
+-- LOGICAL OPERATORS
+SELECT * FROM employee2 WHERE age >=40 AND salary >= 90000;
+SELECT * FROM employee2 WHERE age >=40 OR salary >= 90000;
+SELECT * FROM employee2 WHERE NOT department = 'IT';
+
+
+-- RETREIVE EMPLOYEES WHOSE salary IS BETWEEN 40000 AND 60000
+SELECT first_name, last_name, salary FROM employee2 WHERE salary BETWEEN 40000 AND 60000;
+
+-- FIND EMPLOYEES WHOSE email ADDRESS ENDS WITH @gmail.com
+SELECT first_name, last_name, email FROM employee2 WHERE email LIKE '%@gmail.com';
+
+-- RETREIVE EMPLOYEES WHO BELONG TO EITHER THE 'Finance' OR 'Marketing' DEPARTMENT
+SELECT first_name, last_name, department FROM employee2 WHERE department IN ('Finance','Marketing');
+
+
+-- FIND EMPLOYEES WHERE THE email COLUMN IS NULL
+SELECT first_name, last_name, email FROM employee2 WHERE email IS NULL;
+
+-- LIST EMPLOYEES SORTED BY salaries IN DESCENDING ORDEER
+SELECT first_name, last_name, salary FROM employees ORDER BY salary DESC;
+
+-- RETREIVE THE TOP 5 HIGHEST PAID EMPLOYEES
+SELECT first_name, last_name, salary FROM employees ORDER BY salary DESC LIMIT 5;
+
+-- RETREIVE A LIST OF UNIQUE departments
+SELECT DISTINCT department FROM employee2;
+SELECT COUNT(DISTINCT department) AS dept_unique_count FROM employee2;
+
+
+
+
+COPY - is used to import data into a table or export data from a table
+employee2 is table name with all its attribute
+FROM - path
+DEKUNUTER - since its a csv file, we use commas
+CSV HEADER - means there are header columns without it header will be counted as values
+as is used to give Allais
+
+
+---------------
+---------------
+---------------
+
+
+DROP TABLE IF EXISTS students_2023;
+
+CREATE TABLE students_2023 (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(100),
+    course VARCHAR(50)
+);
+
+INSERT INTO students_2023 (student_id, student_name, course) VALUES
+(1, 'Aarav Sharma', 'Computer Science'),
+(2, 'Ishita Verma', 'Mechanical Engineering'),
+(3, 'Kabir Patel', 'Electronics'),
+(4, 'Ananya Desai', 'Civil Engineering'),
+(5, 'Rahul Gupta', 'Computer Science');
+
+SELECT * FROM students_2023;
+
+
+DROP TABLE IF EXISTS students_2024;
+
+CREATE TABLE students_2024 (
+    student_id INT PRIMARY KEY,
+    student_name VARCHAR(100),
+    course VARCHAR(50)
+);
+
+INSERT INTO students_2024 (student_id, student_name, course) VALUES
+(3, 'Kabir Patel', 'Electronics'), -- Same as students_2023
+(4, 'Ananya Desai', 'Civil Engineering'), -- Same as students_2023
+(6, 'Meera Rao', 'Computer Science'),
+(7, 'Vikram Singh', 'Mathematics'),
+(8, 'Sanya Kapoor', 'Physics');
+
+SELECT * FROM students_2024;
+
+
+-- UNION
+SELECT student_name, course FROM students_2023
+UNION
+SELECT student_name, course FROM students_2024
+
+-- UNION ALL
+SELECT student_name, course FROM students_2023
+UNION ALL
+SELECT student_name, course FROM students_2024
+
+-- INTERSECT
+SELECT student_name, course FROM students_2023
+INTERSECT
+SELECT student_name, course FROM students_2024
+
+-- EXCEPT
+SELECT student_name, course FROM students_2023
+EXCEPT
+SELECT student_name, course FROM students_2024
+
+
+
+---------------
+---------------
+---------------
+
+
+DROP TABLE IF EXISTS products;
+
+CREATE TABLE products (
+    product_id SERIAL PRIMARY KEY,
+    product_name VARCHAR(100),
+    category VARCHAR(50),
+    price NUMERIC(10, 2),
+    quantity INT,
+    added_date DATE,
+    discount_rate NUMERIC(5, 2)
+);
+
+INSERT INTO products
+(product_name, category, price, quantity, added_date, discount_rate)
+VALUES
+('Laptop', 'Electronics', 75000.50, 10, '2024-01-15', 10.00),
+('Smartphone', 'Electronics', 45000.99, 25, '2024-02-20', 5.00),
+('Headphones', 'Accessories', 1500.75, 50, '2024-03-05', 15.00),
+('Office Chair', 'Furniture', 5500.00, 20, '2023-12-01', 20.00),
+('Desk', 'Furniture', 8000.00, 15, '2023-11-20', 12.00),
+('Monitor', 'Electronics', 12000.00, 8, '2024-01-10', 8.00),
+('Printer', 'Electronics', 9500.50, 5, '2024-02-01', 7.50),
+('Mouse', 'Accessories', 750.00, 40, '2024-03-18', 10.00),
+('Keyboard', 'Accessories', 1250.00, 35, '2024-03-18', 10.00),
+('Tablet', 'Electronics', 30000.00, 12, '2024-02-28', 5.00);
+
+SELECT * FROM products;
+
+--
+-- AGGREGATE FUNCTIONS
+--
+
+-- TOTAL QUANITITY OF ALL PRODUCTS
+SELECT SUM(quantity) AS total_quantity FROM products;
+
+-- TOTAL ELECTRONICS QUANTITY WORTH OVER 20000
+SELECT SUM(quantity) AS total_electronics FROM products WHERE category = 'Electronics' AND price > 20000;
+
+
+-- TOTAL NUMBER OF PRODUCTS
+SELECT COUNT(*) AS total_products FROM products;
+SELECT COUNT(*) AS total_phones FROM products WHERE product_name LIKE '%phone%';
+
+
+-- AVERAGE PRICE OF PRODUCTS
+SELECT AVG(price) AS average_price FROM products;
+SELECT AVG(price) AS average_prices FROM products WHERE category = 'Accessories'
+OR category ='Furniture' OR added_date > '2024-02-01';
+
+-- MAXIMUM PRICE OF PRODUCTS
+SELECT MAX(price) AS max_price, MIN(price) AS min_price FROM products;
+
+
+--
+-- STRING FUNCTIONS
+--
+
+-- GET ALL CATEGORIES IN UPPER CASE
+SELECT UPPER(category) AS upper_category FROM products;
+
+
+-- GET ALL CATEGORIES IN LOWER CASE
+SELECT LOWER(category) AS lower_category FROM products;
+
+
+-- JOIN/CONCATENATE PRODUCT NAME AND CATEGORY NAME WITH "-"
+SELECT CONCAT(product_name, '-', category) AS product_details FROM products;
+
+
+-- EXTRACT THE FIRST FIVE CHARACTERS FROM product_name (similar to mid in excel)
+SELECT SUBSTRING(product_name, 1, 5) AS short_name FROM products;
+
+
+-- COUNT LENGTH OF PRODUCTS
+SELECT product_name, LENGTH(product_name) AS count_of_characters FROM products;
+
+
+-- REMOVE LEADING/TRAILING SPACES
+SELECT TRIM('      MONITOR   ') AS trimmed_text;
+SELECT LENGTH(TRIM('      MONITOR   ')) AS trimmed_text;
+
+
+-- REPLACE THE WORD "phone" WITH DEVICE
+SELECT REPLACE(product_name, 'phone', 'device') AS replaced_names FROM products;
+
+
+-- GET THE FIRST AND LAST 3 CHARACTERS FROM CATEGORY
+SELECT LEFT(category, 3) AS first_three, RIGHT(category, 3) AS last_three FROM products;
+
+
+
+--
+-- DATE AND TIME FUNCTIONS
+--
+
+
+-- GET CURRENT DATE AND TIME
+SELECT NOW();
+
+
+-- GET CURRENT DATE
+SELECT CURRENT_DATE AS today_date;
+SELECT added_date, CURRENT_DATE, (CURRENT_DATE - added_date) AS days_difference FROM products;
+
+-- GET CURRENT TIME
+SELECT CURRENT_TIME AS current_times;
+
+
+-- EXTRACT YEAR MONTH AND DAY
+SELECT product_name, EXTRACT(YEAR FROM added_date) AS year_added, EXTRACT(MONTH FROM added_date)
+, EXTRACT(DAY FROM added_date) AS day_added FROM products;
+
+
+-- CALCULATE AGE BETWEEN TWO DATES AND TIME DIFFERENCE BETWEEN TODAY AND ADDED DATE
+SELECT product_name, AGE(CURRENT_DATE, added_date) AS age_since_added FROM products;
+
+
+-- FORMAT DATES AS STRING (we can use MM, Mon, Month)
+SELECT TO_CHAR(added_date, 'DD-Month-YYYY') AS age_since_addeds FROM products;
+
+
+-- GET SPECIFIC DATE PART (0-sunday, 1-monday, ....) (we can extract dow, month, year, week, minute, ms)
+SELECT product_name, added_date, DATE_PART('dow', added_date) AS day_of_week FROM products;
+
+
+-- TRUNCATE added_date TO THE START OF THE MONTH (basically gives the starting of a date(month, week, day))
+SELECT product_name, DATE_TRUNC('month', added_date) AS month_start FROM products;
+
+
+-- ADD 6 MONTHS TO added_date (can be days, months, years)
+SELECT product_name, added_date, added_date + INTERVAL '6 days' AS new_date FROM products;
+
+
+-- CONVERT A STRING TO DATE
+SELECT TO_DATE('28-11-2024', 'DD-MM-YYYY') AS converted_date;
+
+
+--
+-- CONDITIONAL FUNCTIONS
+--
+
+
+/* 1. CASE Function – Categorizing Based on Conditions
+
+We will categorize products into price ranges:
+
+Expensive if the price is greater than or equal to 50,000.
+Moderate if the price is between 10,000 and 49,999.
+Affordable if the price is less than 10,000.
+*/
+
+
+SELECT product_name, price,
+	CASE
+		WHEN price >= 50000 THEN 'Expensive'
+		WHEN price >= 10000 AND price <=49999 THEN 'Moderate'
+		ELSE 'Affordable'
+		END AS price_category FROM products;
+
+
+/*
+CLASSIFY PRODUCTS BASED ON QUANTITY AVAILABLE
+in_stock - IF QUANTITY > 10
+limited_stock - IF QUANTITY >5 && <= 9
+out_of_stock_soon - IF QUANTITY < 5
+*/
+
+SELECT product_name, quantity,
+	CASE
+		WHEN quantity >= 10 THEN 'In-Stock'
+		WHEN quantity >= 5 AND quantity <= 9 THEN 'Limited-Stock'
+		ELSE 'Out-Of-Stock-Soon'
+		END AS availability FROM products;
+
+
+SELECT product_name, category,
+	CASE
+		WHEN category LIKE 'Electronics%' THEN 'Electronics Items'
+		WHEN category LIKE 'Furniture%' THEN 'Furniture Items'
+		ELSE 'Other Items'
+		END AS item_categories FROM products;
+
+
+
+-- 2. COALESCE FUNCTIONS
+ALTER TABLE products
+ADD COLUMN discount_price NUMERIC(10,2);
+
+SELECT * FROM products;
+
+UPDATE products
+SET discount_price = NULL WHERE product_name IN ('Laptop', 'Desk');
+
+UPDATE products
+SET discount_price = price*0.9 WHERE product_name NOT IN ('Laptop', 'Desk');
+
+
+SELECT product_name,
+	COALESCE(discount_price, price) AS final_price
+	FROM products;
+
+
+--
+-- WINDOW FUNCTIONS
+--
+
+
+-- ASSIGN A UNIQUE ROW NUMBER TO EACH PRODUCT WITHIN A SAME CATEGORY
+SELECT product_name, category, price,
+	ROW_NUMBER() OVER(PARTITION BY category ORDER BY price DESC) AS row_numbers
+	FROM products;
+
+SELECT product_name, category, price,
+	DENSE_RANK() OVER (PARTITION BY category ORDER BY price DESC) AS dense_ranks
+	FROM products;
+
+
+
+SELECT product_name, category, price,
+	SUM(price) OVER (ORDER BY price DESC) AS running_total
+	FROM products;
+
+SELECT product_name, category, price,
+	SUM(price) OVER (PARTITION BY category ORDER BY price DESC) AS running_total
+	FROM products;
+
+
+---------------
+---------------
+---------------
